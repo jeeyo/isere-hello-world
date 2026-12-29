@@ -1,0 +1,22 @@
+# Only for the template itself: isère's examples/hello-world is its source, so change that and
+# copy it here. Delete this file in your own app (it does nothing there).
+name: Template
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  same:
+    name: Matches isère's examples/hello-world
+    if: github.repository == 'jeeyo/isere-hello-world'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init isere
+      - name: Compare
+        run: |
+          diff -r -x .git -x .gitmodules -x LICENSE -x isere -x template.yml isere/examples/hello-world . || {
+            echo "::error::differs from the pinned isère's examples/hello-world. Copy it: rsync -a --exclude /isere isere/examples/hello-world/ ."
+            exit 1
+          }
