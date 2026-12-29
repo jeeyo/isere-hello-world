@@ -13,10 +13,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: git submodule update --init isere
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
       - name: Compare
         run: |
-          diff -r -x .git -x .gitmodules -x LICENSE -x isere -x template.yml isere/examples/hello-world . || {
-            echo "::error::differs from the pinned isère's examples/hello-world. Copy it: rsync -a --exclude /isere isere/examples/hello-world/ ."
+          diff -r -x .git -x .gitignore -x LICENSE -x node_modules -x package-lock.json -x template.yml node_modules/@jeeyo/isere/examples/hello-world . || {
+            echo "::error::differs from the installed isère's examples/hello-world. Copy it: rsync -a node_modules/@jeeyo/isere/examples/hello-world/ ."
             exit 1
           }

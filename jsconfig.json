@@ -1,0 +1,4 @@
+{
+  "extends": "@jeeyo/isere/types/jsconfig.app.json",
+  "include": ["app/*.js"]
+}
