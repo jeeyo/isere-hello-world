@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@jeeyo/isere": "^0.3.0"
+    "@jeeyo/isere": "^0.3.1"
   }
 }
